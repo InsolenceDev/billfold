@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Billfold — Invoice builder</title>
+    <meta
+      name="description"
+      content="Make an itemized invoice, check the totals, and download a PDF or editable draft. Everything stays in this tab."
+    />
+    <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="./app.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1><img width="37" height="37" src="./mark.svg" alt="" />Billfold</h1>
+      <nav aria-label="Draft actions">
+        <button id="new">New invoice</button><button id="open">Open draft</button
+        ><button id="save">Save draft</button>
+        <input
+          type="file"
+          id="file"
+          hidden
+          accept=".json,application/json"
+          aria-label="Open invoice JSON"
+        />
+      </nav>
+      <div class="export">
+        <button id="print" aria-label="Print invoice" title="Print invoice">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1" />
+          </svg>
+        </button>
+        <button class="primary" id="download">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" /></svg
+          >Download PDF
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="editor" aria-label="Invoice editor">
+        <div class="top">
+          <h2>Invoice details</h2>
+          <button id="example">Load example</button>
+        </div>
+        <div class="fields details">
+          <label>Number<input id="number" maxlength="28" autocomplete="off" /></label>
+          <label>Currency<select id="currency"></select></label>
+          <label>Issued<input type="date" id="issued" /></label>
+          <label>Due date<input type="date" id="due" /></label>
+        </div>
+        <div class="fields">
+          <label
+            >From<textarea
+              id="from"
+              rows="3"
+              maxlength="350"
+              placeholder="Your name and address"
+            ></textarea>
+          </label>
+          <label
+            >Bill to<textarea
+              id="to"
+              rows="3"
+              maxlength="350"
+              placeholder="Client name and address"
+            ></textarea>
+          </label>
+        </div>
+        <div class="top">
+          <h2>Line items</h2>
+          <span id="currencyNote"></span>
+        </div>
+        <div class="item labels" aria-hidden="true">
+          <span>Description</span><span>Qty</span><span>Rate</span>
+        </div>
+        <div id="items"></div>
+        <button id="add">+ Add item</button>
+        <div class="fields">
+          <label>Discount (%)<input id="discount" inputmode="decimal" maxlength="6" /></label>
+          <label>Tax after discount (%)<input id="tax" inputmode="decimal" maxlength="6" /></label>
+        </div>
+        <label
+          >Payment instructions or notes<textarea
+            id="notes"
+            maxlength="800"
+            rows="3"
+            placeholder="How should your client pay?"
+          ></textarea>
+        </label>
+        <p class="privacy">
+          Save a draft to keep editing later. Files stay on this device.
+          <a href="https://github.com/InsolenceDev/billfold">Source</a>
+          <a href="./licenses.txt">Licenses</a>
+        </p>
+      </section>
+      <section class="proof" id="proof" aria-label="Invoice preview" tabindex="0">
+        <div class="summary">
+          <h2>Live preview</h2>
+          <output id="total"></output>
+        </div>
+        <div id="pages"></div>
+      </section>
+      <a class="jump" href="#proof">Preview invoice</a>
+    </main>
+    <div role="status" id="message" hidden></div>
+    <dialog aria-labelledby="replaceTitle">
+      <form method="dialog">
+        <h2 id="replaceTitle">Replace this invoice?</h2>
+        <p>Unsaved changes will be lost. Save a draft first if you want to come back to it.</p>
+        <div>
+          <button value="cancel" autofocus>Cancel</button
+          ><button value="replace" class="primary">Replace invoice</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

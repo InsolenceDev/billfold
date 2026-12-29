@@ -1,0 +1,29 @@
+{
+  "name": "billfold",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "npm run build && node scripts/serve.js",
+    "build": "node scripts/build.js",
+    "test": "node --test",
+    "test:browser": "node scripts/browser.js"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1",
+    "prettier": "3.8.3",
+    "wawoff2": "2.0.1"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "6.0.2",
+    "@fontsource/dm-sans": "6.0.1",
+    "@pdf-lib/fontkit": "1.1.1",
+    "pdf-lib": "1.17.1"
+  }
+}
